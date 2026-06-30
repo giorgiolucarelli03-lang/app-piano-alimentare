@@ -110,7 +110,13 @@ function parseDietLines(items) {
         
         // Controllo se è un giorno
         if (dayMap[lowerLine]) {
-            currentDay = dayMap[lowerLine];
+            const newDay = dayMap[lowerLine];
+            if (newDay === currentDay) {
+                // Stesso giorno su pagina successiva: mantieni currentMeal
+                // (il pasto potrebbe continuare dalla pagina precedente)
+                continue;
+            }
+            currentDay = newDay;
             currentMeal = null;
             currentFood = null;
             inNotes = false;
