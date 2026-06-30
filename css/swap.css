@@ -1,0 +1,80 @@
+
+/* SWAP BUTTON AND MODAL STYLES */
+
+.swap-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+.swap-btn:hover {
+  background-color: var(--border-color);
+  color: var(--primary-color);
+}
+
+.swap-btn .material-symbols-rounded {
+  font-size: 18px;
+}
+
+/* Modale Swap List */
+.swap-option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.swap-option-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.swap-option-item:hover {
+  border-color: var(--primary-color);
+  background-color: rgba(82, 183, 136, 0.05);
+}
+
+.swap-option-item.selected {
+  border-color: var(--primary-color);
+  background-color: rgba(82, 183, 136, 0.1);
+  font-weight: 600;
+}
+
+.swap-option-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.swap-option-name {
+  color: var(--text-main);
+  font-size: 14.5px;
+}
+
+.swap-option-qty {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.swap-option-check {
+  color: var(--primary-color);
+  opacity: 0;
+}
+
+.swap-option-item.selected .swap-option-check {
+  opacity: 1;
+}

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#4A7C59">
+    <title>Piano Alimentare</title>
+    
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Dieta">
+    
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet" />
+    
+    <!-- PDF.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <script>
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+    </script>
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/settings.css">
+    <link rel="stylesheet" href="css/swap.css">
+</head>
+<body>
+    <header class="app-header">
+        <h1>Piano Alimentare</h1>
+    </header>
+
+    <main id="app-content">
+        <!-- VISTA GIORNALIERA -->
+        <section id="view-daily" class="view active">
+            <div class="day-selector-container">
+                <div class="day-selector" id="day-selector">
+                    <!-- Giorni popolati da JS -->
+                </div>
+            </div>
+            
+            <div class="meals-container" id="meals-container">
+                <!-- Pasti popolati da JS -->
+            </div>
+        </section>
+
+        <!-- VISTA SETTIMANALE -->
+        <section id="view-weekly" class="view">
+            <h2 class="view-title">Vista Settimanale</h2>
+            <div class="weekly-grid-container">
+                <table class="weekly-grid" id="weekly-grid">
+                    <!-- Tabella popolata da JS -->
+                </table>
+            </div>
+        </section>
+
+        <!-- CONVERTITORE -->
+        <section id="view-converter" class="view">
+            <h2 class="view-title">Convertitore Crudo-Cotto</h2>
+            <div class="converter-card">
+                <div class="input-group">
+                    <label for="conv-alimento">Alimento</label>
+                    <select id="conv-alimento">
+                        <option value="2.0">Pasta corta (x2.0)</option>
+                        <option value="2.4">Pasta lunga (x2.4)</option>
+                        <option value="2.5">Riso e cereali (x2.5)</option>
+                        <option value="0.85">Patate pelate (x0.85)</option>
+                        <option value="0.9">Pollo petto (x0.90)</option>
+                        <option value="0.85">Pesce (x0.85)</option>
+                    </select>
+                </div>
+                
+                <div class="converter-inputs">
+                    <div class="input-group">
+                        <label for="conv-crudo">Peso Crudo (g)</label>
+                        <input type="number" id="conv-crudo" placeholder="es. 100" min="0">
+                    </div>
+                    <div class="converter-icon">
+                        <span class="material-symbols-rounded">sync_alt</span>
+                    </div>
+                    <div class="input-group">
+                        <label for="conv-cotto">Peso Cotto (g)</label>
+                        <input type="number" id="conv-cotto" placeholder="es. 200" min="0">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="notes-card mt-20">
+                <h3><span class="material-symbols-rounded">info</span> Info Generali</h3>
+                <ul id="general-notes-list">
+                    <!-- Note generali JS -->
+                </ul>
+            </div>
+        </section>
+
+        <!-- LISTA SPESA -->
+        <section id="view-shopping" class="view">
+            <h2 class="view-title">Lista della Spesa</h2>
+            <div class="shopping-controls">
+                <p>Seleziona i giorni per generare la lista:</p>
+                <div class="shopping-days" id="shopping-days-selector">
+                    <!-- Checkbox giorni da JS -->
+                </div>
+                <button id="btn-generate-shopping" class="btn-primary">Genera Lista</button>
+            </div>
+            <div id="shopping-list-results" class="shopping-list">
+                <!-- Lista da JS -->
+            </div>
+        </section>
+
+        <!-- IMPOSTAZIONI (UPLOAD PIANO) -->
+        <section id="view-settings" class="view">
+            <h2 class="view-title">Impostazioni</h2>
+            
+            <div id="profile-container" class="settings-card" style="margin-bottom: 20px;">
+                <!-- Popolato da JS per login/registrazione o info profilo -->
+            </div>
+            
+            <div class="settings-card">
+                <h3><span class="material-symbols-rounded">upload_file</span> Carica Piano Alimentare</h3>
+                <p class="settings-desc">Carica un nuovo PDF del tuo nutrizionista per aggiornare automaticamente l'app.</p>
+                
+                <div class="upload-area" id="upload-area">
+                    <span class="material-symbols-rounded upload-icon">cloud_upload</span>
+                    <p>Tocca per scegliere il file PDF</p>
+                    <input type="file" id="pdf-upload" accept="application/pdf">
+                </div>
+                
+                <div id="upload-status" class="upload-status hidden">
+                    <div class="loader"></div>
+                    <p>Analisi del PDF in corso...</p>
+                </div>
+                <div id="upload-result" class="upload-result hidden">
+                    <!-- Esito caricamento -->
+                </div>
+                
+                <div class="current-plan-info">
+                    <p>Piano in uso: <strong id="current-plan-status">Predefinito</strong></p>
+                    <button id="btn-reset-plan" class="btn-outline hidden">Ripristina piano originale</button>
+                </div>
+            </div>
+
+            <!-- CARD TEMA SCURO/CHIARO -->
+            <div class="settings-card" style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h3 style="margin-bottom: 2px;"><span class="material-symbols-rounded">dark_mode</span> Tema dell'App</h3>
+                    <p class="settings-desc" style="margin-bottom: 0;">Passa tra tema chiaro e tema scuro.</p>
+                </div>
+                <button id="theme-toggle" class="icon-btn" aria-label="Cambia tema" style="border: 1px solid var(--border-color); border-radius: 50%; padding: 8px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: transparent; cursor: pointer; color: var(--text-main);">
+                    <span class="material-symbols-rounded">dark_mode</span>
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" data-target="view-daily">
+            <span class="material-symbols-rounded">calendar_today</span>
+            <span>Oggi</span>
+        </button>
+        <button class="nav-item" data-target="view-weekly">
+            <span class="material-symbols-rounded">view_week</span>
+            <span>Settimana</span>
+        </button>
+        <button class="nav-item" data-target="view-converter">
+            <span class="material-symbols-rounded">calculate</span>
+            <span>Calcola</span>
+        </button>
+        <button class="nav-item" data-target="view-shopping">
+            <span class="material-symbols-rounded">shopping_cart</span>
+            <span>Spesa</span>
+        </button>
+        <button class="nav-item" data-target="view-settings">
+            <span class="material-symbols-rounded">settings</span>
+            <span>Impostazioni</span>
+        </button>
+    </nav>
+
+    <!-- Modale Note -->
+    <div id="note-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Note al Pasto</h3>
+                <button class="icon-btn close-modal"><span class="material-symbols-rounded">close</span></button>
+            </div>
+            <div class="modal-body" id="note-modal-body">
+                <!-- Contenuto da JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modale Scambio Opzioni -->
+    <div id="modal-swap" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Scegli Alternativa</h3>
+                <button class="close-modal-swap"><span class="material-symbols-rounded">close</span></button>
+            </div>
+            <div id="modal-swap-body" class="modal-body">
+                <!-- Lista opzioni da JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/pdf-parser.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(reg => console.log('SW registrato', reg))
+                    .catch(err => console.log('SW errore', err));
+            });
+        }
+    </script>
+</body>
+</html>
