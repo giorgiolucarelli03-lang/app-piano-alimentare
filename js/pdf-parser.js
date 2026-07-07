@@ -165,7 +165,11 @@ function parseDietLines(items) {
         
         // Controllo Pasto
         if (mealMap[lowerLine]) {
-            currentMeal = mealMap[lowerLine];
+            const newMeal = mealMap[lowerLine];
+            if (newMeal === currentMeal) {
+                continue; // Il pasto sta continuando su una nuova pagina e l'intestazione è ripetuta
+            }
+            currentMeal = newMeal;
             currentFood = null;
             unassignedQuantities = [];
             currentGroupId = 0;
