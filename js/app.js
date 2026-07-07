@@ -67,8 +67,6 @@ function loadUserData() {
         isUsingCustomPlan = false;
       }
       userChoices = user.userChoices || {};
-      localStorage.setItem('userChoices', JSON.stringify(userChoices));
-      localStorage.setItem('customPiano', currentPiano ? JSON.stringify(currentPiano) : '');
       return;
     }
   }
@@ -101,7 +99,6 @@ function saveUserChoice(day, mealKey, groupId, selectedOptionName) {
       users[currentUser].userChoices[choiceKey] = selectedOptionName;
       localStorage.setItem('users', JSON.stringify(users));
       userChoices = users[currentUser].userChoices;
-      localStorage.setItem('userChoices', JSON.stringify(userChoices));
     }
   } else {
     const choices = JSON.parse(localStorage.getItem('userChoices')) || {};
