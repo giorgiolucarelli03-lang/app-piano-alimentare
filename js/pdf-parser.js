@@ -69,13 +69,13 @@ function parseDietLines(items) {
     let plan = {};
     let currentDay = null;
     let currentMeal = null;
-    let currentFood = null;
+    let unassignedQuantities = [];
     let inNotes = false;
+    let currentNoteId = null;
+    let currentFood = null;
     let currentGroupId = 0; // ID gruppo opzioni
     let currentGroupX = null; // X coordinata del gruppo attuale
 
-    // Buffer items that look like unassigned quantities
-    let unassignedQuantities = [];
     
     // Funzione helper per categorizzare
     function guessCategory(foodName) {
@@ -110,10 +110,17 @@ function parseDietLines(items) {
         
         // Controllo se è un giorno
         if (dayMap[lowerLine]) {
-            currentDay = dayMap[lowerLine];
+            const newDay = dayMap[lowerLine];
+            if (newDay === currentDay) {
+                // Stesso giorno su pagina successiva: mantieni currentMeal
+                // (il pasto potrebbe continuare dalla pagina precedente)
+                continue;
+            }
+            currentDay = newDay;
             currentMeal = null;
             currentFood = null;
             inNotes = false;
+            currentNoteId = null;
             unassignedQuantities = [];
             currentGroupId = 0;
             continue;
@@ -128,6 +135,7 @@ function parseDietLines(items) {
             inNotes = true;
             currentFood = null;
             currentMeal = null;
+            currentNoteId = null;
             continue;
         }
         
@@ -137,7 +145,15 @@ function parseDietLines(items) {
         }
         
         if (inNotes) {
-            // Potremmo estrarre le note qui in futuro
+            if (/^\d{1,2}$/.test(line)) {
+                currentNoteId = line;
+                if (!plan[currentDay].testoNote) plan[currentDay].testoNote = {};
+                plan[currentDay].testoNote[currentNoteId] = "";
+            } else if (line === "-" && currentNoteId) {
+                // skip hyphen
+            } else if (currentNoteId) {
+                plan[currentDay].testoNote[currentNoteId] += line + " ";
+            }
             continue;
         }
         
@@ -149,7 +165,11 @@ function parseDietLines(items) {
         
         // Controllo Pasto
         if (mealMap[lowerLine]) {
-            currentMeal = mealMap[lowerLine];
+            const newMeal = mealMap[lowerLine];
+            if (newMeal === currentMeal) {
+                continue; // Il pasto sta continuando su una nuova pagina e l'intestazione è ripetuta
+            }
+            currentMeal = newMeal;
             currentFood = null;
             unassignedQuantities = [];
             currentGroupId = 0;
@@ -163,7 +183,7 @@ function parseDietLines(items) {
         if (currentDay && currentMeal) {
             // Nota singola (es: "1" o "2" o "3")
             if (/^\d{1,2}$/.test(line)) {
-                plan[currentDay][currentMeal].note.push(`Vedi nota ${line}`);
+                plan[currentDay][currentMeal].note.push(line);
                 continue;
             }
             
@@ -237,9 +257,27 @@ function parseDietLines(items) {
         });
     }
 
-    // Pulisce i giorni vuoti
+    // Risolvi i testi delle note per ogni pasto e pulisce i giorni vuoti
     for (let day in plan) {
-        if (Object.keys(plan[day]).length === 0) {
+        let hasMeals = false;
+        const noteMap = plan[day].testoNote || {};
+        
+        for (let meal in plan[day]) {
+            if (meal === "testoNote") continue;
+            
+            hasMeals = true;
+            if (plan[day][meal].note && plan[day][meal].note.length > 0) {
+                // Sostituisci i numeri con i testi effettivi
+                plan[day][meal].note = plan[day][meal].note.map(num => {
+                    let text = noteMap[num] ? noteMap[num].trim() : "";
+                    return text ? `${num} - ${text}` : `Nota ${num}`;
+                });
+            }
+        }
+        
+        delete plan[day].testoNote;
+        
+        if (!hasMeals) {
             delete plan[day];
         }
     }

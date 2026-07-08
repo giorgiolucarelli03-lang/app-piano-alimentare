@@ -520,21 +520,21 @@ button {
   color: #8338ec;
 }
 
-.weekly-food-tag.category-carboidrati { border-left-color: hsl(var(--cat-carboidrati)); background-color: rgba(var(--cat-carboidrati), 0.08); }
-.weekly-food-tag.category-carne { border-left-color: hsl(var(--cat-carne)); background-color: rgba(var(--cat-carne), 0.08); }
-.weekly-food-tag.category-pesce { border-left-color: hsl(var(--cat-pesce)); background-color: rgba(var(--cat-pesce), 0.08); }
-.weekly-food-tag.category-uova { border-left-color: hsl(var(--cat-uova)); background-color: rgba(var(--cat-uova), 0.08); }
-.weekly-food-tag.category-latticini { border-left-color: hsl(var(--cat-latticini)); background-color: rgba(var(--cat-latticini), 0.08); }
-.weekly-food-tag.category-legumi { border-left-color: hsl(var(--cat-legumi)); background-color: rgba(var(--cat-legumi), 0.08); }
-.weekly-food-tag.category-frutta { border-left-color: hsl(var(--cat-frutta)); background-color: rgba(var(--cat-frutta), 0.08); }
-.weekly-food-tag.category-frutta_secca { border-left-color: hsl(var(--cat-frutta_secca)); background-color: rgba(var(--cat-frutta_secca), 0.08); }
-.weekly-food-tag.category-verdura { border-left-color: hsl(var(--cat-verdura)); background-color: rgba(var(--cat-verdura), 0.08); }
-.weekly-food-tag.category-condimenti { border-left-color: hsl(var(--cat-condimenti)); background-color: rgba(var(--cat-condimenti), 0.08); }
-.weekly-food-tag.category-libero { border-left-color: hsl(var(--cat-libero)); background-color: rgba(var(--cat-libero), 0.08); }
-.weekly-food-tag.category-altro { border-left-color: hsl(var(--cat-altro)); background-color: rgba(var(--cat-altro), 0.08); }
-.weekly-food-tag.category-bevande { border-left-color: hsl(var(--cat-bevande)); background-color: rgba(var(--cat-bevande), 0.08); }
-.weekly-food-tag.category-dolci { border-left-color: hsl(var(--cat-dolci)); background-color: rgba(var(--cat-dolci), 0.08); }
-.weekly-food-tag.category-snack { border-left-color: hsl(var(--cat-snack)); background-color: rgba(var(--cat-snack), 0.08); }
+.weekly-food-tag.category-carboidrati { border-left-color: hsl(var(--cat-carboidrati)); background-color: hsla(var(--cat-carboidrati), 0.08); }
+.weekly-food-tag.category-carne { border-left-color: hsl(var(--cat-carne)); background-color: hsla(var(--cat-carne), 0.08); }
+.weekly-food-tag.category-pesce { border-left-color: hsl(var(--cat-pesce)); background-color: hsla(var(--cat-pesce), 0.08); }
+.weekly-food-tag.category-uova { border-left-color: hsl(var(--cat-uova)); background-color: hsla(var(--cat-uova), 0.08); }
+.weekly-food-tag.category-latticini { border-left-color: hsl(var(--cat-latticini)); background-color: hsla(var(--cat-latticini), 0.08); }
+.weekly-food-tag.category-legumi { border-left-color: hsl(var(--cat-legumi)); background-color: hsla(var(--cat-legumi), 0.08); }
+.weekly-food-tag.category-frutta { border-left-color: hsl(var(--cat-frutta)); background-color: hsla(var(--cat-frutta), 0.08); }
+.weekly-food-tag.category-frutta_secca { border-left-color: hsl(var(--cat-frutta_secca)); background-color: hsla(var(--cat-frutta_secca), 0.08); }
+.weekly-food-tag.category-verdura { border-left-color: hsl(var(--cat-verdura)); background-color: hsla(var(--cat-verdura), 0.08); }
+.weekly-food-tag.category-condimenti { border-left-color: hsl(var(--cat-condimenti)); background-color: hsla(var(--cat-condimenti), 0.08); }
+.weekly-food-tag.category-libero { border-left-color: hsl(var(--cat-libero)); background-color: hsla(var(--cat-libero), 0.08); }
+.weekly-food-tag.category-altro { border-left-color: hsl(var(--cat-altro)); background-color: hsla(var(--cat-altro), 0.08); }
+.weekly-food-tag.category-bevande { border-left-color: hsl(var(--cat-bevande)); background-color: hsla(var(--cat-bevande), 0.08); }
+.weekly-food-tag.category-dolci { border-left-color: hsl(var(--cat-dolci)); background-color: hsla(var(--cat-dolci), 0.08); }
+.weekly-food-tag.category-snack { border-left-color: hsl(var(--cat-snack)); background-color: hsla(var(--cat-snack), 0.08); }
 
 .tag-qty {
   font-weight: 700;

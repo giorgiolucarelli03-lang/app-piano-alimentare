@@ -67,8 +67,6 @@ function loadUserData() {
         isUsingCustomPlan = false;
       }
       userChoices = user.userChoices || {};
-      localStorage.setItem('userChoices', JSON.stringify(userChoices));
-      localStorage.setItem('customPiano', currentPiano ? JSON.stringify(currentPiano) : '');
       return;
     }
   }
@@ -101,7 +99,6 @@ function saveUserChoice(day, mealKey, groupId, selectedOptionName) {
       users[currentUser].userChoices[choiceKey] = selectedOptionName;
       localStorage.setItem('users', JSON.stringify(users));
       userChoices = users[currentUser].userChoices;
-      localStorage.setItem('userChoices', JSON.stringify(userChoices));
     }
   } else {
     const choices = JSON.parse(localStorage.getItem('userChoices')) || {};
@@ -264,7 +261,7 @@ function renderDailyMeals(day) {
     const hasNotes = meal.note && meal.note.length > 0;
     const noteBadge = hasNotes 
       ? `<button class="meal-note-badge" data-meal="${mealKey}" data-day="${day}">
-           <span class="material-symbols-rounded">info</span> Info
+           <span class="material-symbols-rounded">notes</span> Note
          </button>` 
       : '';
       
@@ -361,6 +358,9 @@ function renderDailyMeals(day) {
 
 // Funzione di lookup delle note con fallback
 function getNoteContent(noteStr, dayKey, mealKey) {
+  // Se la nota contiene già il testo estrapolato dal PDF (es. "1 - Testo")
+  if (noteStr.includes(" - ")) return noteStr;
+  
   const match = noteStr.match(/\d+/);
   if (!match) return noteStr;
   const num = match[0];

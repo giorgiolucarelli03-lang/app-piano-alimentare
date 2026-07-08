@@ -1,4 +1,4 @@
-const CACHE_NAME = 'piano-alimentare-v10';
+const CACHE_NAME = 'piano-alimentare-v13';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
